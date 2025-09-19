@@ -1,63 +1,73 @@
-
 const list = document.querySelector("ul")
 
-let myLi = '';
+function formatCurrency(value){
+    const currency = value.toLocaleString('pt-br', {
+        style: 'currency',
+        currency: 'brl',
+    })
+    return currency
+}
 
-function showAll(productsArray) {
-    myLi = ''
-    productsArray.forEach(product => {
 
-        myLi += `
-                <li>
-                    <img class="show" src = ${product.src}></img>
-                    <p class="hamb-name">${product.name}</p>
-                    <p class="hamb-price">R$${product.price}</p>
-                </li>`
+
+function showAll() {
+    list.innerHTML = ''
+    menuOptions.forEach(product => {
+
+        list.innerHTML += `
+        <li>
+            <img class="show" src=${product.src}></img>
+            <p class="hamb-name">${product.name}</p>
+            <p class="hamb-price">${formatCurrency(product.price)}</p>
+        </li>`
+
     });
-
-    list.innerHTML = myLi
 
 }
 
 function discount() {
-    const discountedMenu = menuOptions.map(product => ({
-        ...product,
-        price: product.price * 0.9,
+    list.innerHTML = ''
+    menuOptions.map(product => {
 
-    }))
-    showAll(discountedMenu)
+        const discounted = {
+            ...product,
+            price: product.price * 0.9
+        }
+
+        list.innerHTML += `
+            <li>
+                <img class="show" src=${discounted.src}></img>
+                <p class="hamb-name">${discounted.name}</p>
+                <p class="hamb-price">${formatCurrency(discounted.price)}</p>
+            </li>`
+
+
+    })
+
 }
 
-// { name: 'X-Salada', price: 30, vegan: false, src: 'assets/xsalada.jpeg' }
-
 function sumHamb() {
-
-    const total = menuOptions.reduce((acc, value) => acc += value.price, 0)
-
+    const total = menuOptions.reduce((acc, value) => {
+        return acc += value.price
+    }, 0)
     list.innerHTML = `
-    <li>
-        <p>O valor total dos hamburgueres é de ${total}</p>
-    </li>`
-    list.style.justifyContent = 'center'
+        <li>
+            <p>O total da lista de hamburgueres é de ${formatCurrency(total)}<p>
+        </li>`
 
 }
 
 function filter() {
     list.innerHTML = ''
     menuOptions.filter(product => {
-
-        if (product.vegan === true) {
+        if (product.vegan) {
             list.innerHTML += `
                 <li>
-                    <img class="show" src = ${product.src}></img>
+                    <img class="show" src=${product.src}></img>
                     <p class="hamb-name">${product.name}</p>
-                    <p class="hamb-price">R$${product.price}</p>
+                    <p class="hamb-price">${formatCurrency(product.price)}</p>
                 </li>`
         }
-        
 
     })
-
 }
-
-
